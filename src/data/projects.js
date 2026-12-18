@@ -26,7 +26,7 @@ export const projects = [
     title: "Best Enough Driving School",
     category: "Client website",
     date: "2026",
-    img: "img/best-enough.jpg",
+    img: "img/best-enough.webp",
     url: "https://codevenientlab.github.io/Best-Enough/",
     github: "https://github.com/CodevenientLab/Best-Enough",
     blurb:
