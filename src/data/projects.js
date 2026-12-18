@@ -3,6 +3,7 @@ export const projects = [
     title: "Landa",
     category: "Product application",
     date: "2026",
+    img: "img/landa.webp",
     figma: "https://www.figma.com/design/cVwDuG69SrvPTTyrPcqmSR",
     blurb:
       "A mobile-first local parcel collection product designed around a simple booking flow, clear delivery states and an app-like customer experience.",
@@ -25,6 +26,7 @@ export const projects = [
     title: "Best Enough Driving School",
     category: "Client website",
     date: "2026",
+    img: "img/best-enough.jpg",
     url: "https://codevenientlab.github.io/Best-Enough/",
     github: "https://github.com/CodevenientLab/Best-Enough",
     blurb:
