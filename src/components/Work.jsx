@@ -14,10 +14,16 @@ export default function Work() {
         <div className="work-list">
           {projects.map((project, index) => {
             const previewImage = project.img ? asset(project.img) : "";
+            const projectLink = project.url || project.figma || project.github;
+            const projectLinkLabel = project.url
+              ? `Open ${project.title}`
+              : project.figma
+                ? `View ${project.title} Figma design`
+                : `View ${project.title} GitHub repository`;
 
             return (
               <Reveal as="article" className="project-row" dir="up" delay={index * 0.06} key={project.title}>
-                <a className="project-media" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
+                <a className="project-media" href={projectLink} target="_blank" rel="noopener noreferrer" aria-label={projectLinkLabel}>
                   {previewImage ? (
                     <img src={previewImage} alt={`${project.title} project preview`} loading="lazy" />
                   ) : null}
@@ -30,8 +36,9 @@ export default function Work() {
                   <p className="project-highlight"><span>Focus</span>{project.highlight}</p>
                   <ul className="project-stack">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
                   <div className="project-links">
-                    <a href={project.url} target="_blank" rel="noopener noreferrer">Live project ↗</a>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    {project.url ? <a href={project.url} target="_blank" rel="noopener noreferrer">Live project ↗</a> : null}
+                    {project.figma ? <a href={project.figma} target="_blank" rel="noopener noreferrer">Figma design ↗</a> : null}
+                    {project.github ? <a href={project.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a> : null}
                   </div>
                 </div>
               </Reveal>
